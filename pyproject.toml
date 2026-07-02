@@ -1,0 +1,15 @@
+[project]
+name = "particle-physics-sim"
+version = "0.1.0"
+description = "Two physics engines — SPH fluid dynamics and gravitational N-body — unified under one simulation loop with pluggable spatial backends."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "numpy>=2.4.6",
+    "pillow>=12.2.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+]
