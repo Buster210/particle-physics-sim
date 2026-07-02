@@ -10,11 +10,23 @@ Two physics engines — **SPH fluid dynamics** and **gravitational N-body** — 
 
 > **N-body orbits**: a central star with 40 planets on near-circular orbits, rendered as additive glow particles.
 
+## Quick Start
+
+```bash
+uv sync                          # install dependencies (NumPy + Pillow)
+uv run python main.py demo       # run both engines → PNGs + GIFs + ASCII
 ```
-python main.py sph dambreak          # SPH fluid → PNG
-python main.py nbody orbits           # N-body gravity → PNG
-python main.py demo                   # both engines + GIFs + ASCII
+
+Or run individual engines:
+
+```bash
+uv run python main.py sph dambreak          # SPH fluid → PNG
+uv run python main.py nbody orbits           # N-body gravity → PNG
+uv run python main.py sph-gif dambreak       # SPH → animated GIF
+uv run python main.py nbody-gif collision    # N-body → trail GIF
 ```
+
+Requires Python ≥ 3.13 and [uv](https://docs.astral.sh/uv/).
 
 ## What it does
 
@@ -52,10 +64,10 @@ main.py          — CLI: sph, nbody, demo, grid-check
 
 ## Demo output
 
-Running `python main.py demo` generates:
+Running `uv run python main.py demo` generates:
 
 - `out/dambreak.png`, `out/droplet.png`, `out/slosh.png` — SPH fluid snapshots
-- `out/dambreak.gif` — velocity-painted dam-break animation
+- `out/dambreak.gif` — velocity-painted dam-break animation (61 frames)
 - `out/orbits.png`, `out/disk.png` — N-body gravity snapshots
 - `out/collision.gif` — two-cluster collision trail animation
 - ASCII density views printed to terminal
@@ -86,7 +98,9 @@ uv run pytest tests/ -v
 
 ## Dependencies
 
+Managed by [uv](https://docs.astral.sh/uv/) via `pyproject.toml`:
+
 - Python ≥ 3.13
 - NumPy (simulation)
 - Pillow (rendering)
-- pytest (testing)
+- pytest (testing, dev only)
