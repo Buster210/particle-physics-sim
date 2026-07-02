@@ -2,6 +2,14 @@
 
 Two physics engines — **SPH fluid dynamics** and **gravitational N-body** — unified under one simulation loop with pluggable spatial backends.
 
+![Dam break](out/dambreak.png)
+
+> **SPH dam break**: a tall column of water collapses and surges up the far wall. Velocity-painted — calm pools are deep indigo, fast sheets are cyan, crests are white-hot.
+
+![Orbits](out/orbits.png)
+
+> **N-body orbits**: a central star with 40 planets on near-circular orbits, rendered as additive glow particles.
+
 ```
 python main.py sph dambreak          # SPH fluid → PNG
 python main.py nbody orbits           # N-body gravity → PNG
